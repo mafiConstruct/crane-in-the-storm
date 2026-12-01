@@ -95,7 +95,7 @@ function step(dt){
   if(best&&bd<95){const dx=mag.x-best.x,dy=mag.y-best.y,dd=Math.hypot(dx,dy)||1;
    const f=Math.min(1,(95-bd)/95)*3200;best.vx+=dx/dd*f*dt/best.m*1.2;best.vy+=dy/dd*f*dt/best.m*1.2-0;
    mag.y+=0; if(bd<12){held=best;best.held=true;best.lvx=(mag.x-mag.px)/dt;best.lvy=(mag.y-mag.py)/dt;best.heldT=t;best.hist=[];
-     if(!firstLift){firstLift=true;say('¡Agarrado!');}
+     if(!firstLift){firstLift=true;say('Got it!');}
      clang(.7,best.m);spark(mag.x,mag.y+10,8);shake=Math.max(shake,3)}}
  }
  // restricciones iterativas
@@ -122,7 +122,7 @@ function step(dt){
   const f=Math.hypot(ax,ay)*o.m;
   if(window.__dbg&&f>grip*.5)window.__dbg.push([+t.toFixed(2),Math.round(f),grip]);
   if(f>grip&&t-o.heldT>.4){ // se suelta por tirón
-   release();mag.on=false;hum(false);drops++;say('¡Se soltó!');spark(o.x,o.y,10);shake=Math.max(shake,6);}
+   release();mag.on=false;hum(false);drops++;say('It slipped!');spark(o.x,o.y,10);shake=Math.max(shake,6);}
  }
  // colisiones
  for(let it=0;it<3;it++){

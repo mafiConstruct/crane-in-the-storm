@@ -59,7 +59,7 @@ const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THR
 const rainL=new THREE.LineSegments(rainGeo,new THREE.LineBasicMaterial({color:0xaac4e0,transparent:true,opacity:.35}));rainL.frustumCulled=false;scene.add(rainL);
 // HUD DOM
 const hud=document.createElement('div');hud.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;font:15px system-ui;color:#e8e2d0';
-hud.innerHTML='<div id="h1" style="position:absolute;left:16px;top:12px"></div><div id="h2" style="position:absolute;right:16px;top:12px;opacity:.6"></div><div id="h3" style="position:absolute;left:0;right:0;top:11%;text-align:center;font-weight:bold;font-size:22px;color:#ffe6a0"></div><div id="h4" style="position:absolute;left:0;right:0;top:17%;text-align:center;font-size:16px"></div><div style="position:absolute;left:16px;bottom:10px;font-size:13px;opacity:.65">◀ ▶ carro · ▲ ▼ cable · Q E profundidad · ESPACIO imán · R reiniciar</div>';
+hud.innerHTML='<div id="h1" style="position:absolute;left:16px;top:12px"></div><div id="h2" style="position:absolute;right:16px;top:12px;opacity:.6"></div><div id="h3" style="position:absolute;left:0;right:0;top:11%;text-align:center;font-weight:bold;font-size:22px;color:#ffe6a0"></div><div id="h4" style="position:absolute;left:0;right:0;top:17%;text-align:center;font-size:16px"></div><div style="position:absolute;left:16px;bottom:10px;font-size:13px;opacity:.65">◀ ▶ trolley · ▲ ▼ cable · Q E depth · SPACE magnet · R restart</div>';
 document.body.appendChild(hud);
 let seenObjs=null;
 function render(){
@@ -82,8 +82,8 @@ function render(){
  amb.intensity=1.9+flash*2;sun.intensity=1.1+flash*2;
  camera.position.x=(Math.random()-.5)*shake*.6;camera.position.y=680+(Math.random()-.5)*shake*.6;
  renderer.render(scene,camera);
- document.getElementById('h1').textContent='Contenedor: '+score+'   Soltadas: '+drops;
- document.getElementById('h2').textContent=Math.abs(wind)>80?(wind>0?'viento →':'← viento'):'';
+ document.getElementById('h1').textContent='Container: '+score+'   Dropped: '+drops;
+ document.getElementById('h2').textContent=Math.abs(wind)>80?(wind>0?'wind →':'← wind'):'';
  document.getElementById('h3').textContent=msgT>0?msg:'';
- document.getElementById('h4').textContent=(!firstLift&&t<40)?'Alineá el anillo azul con una pieza (Q/E = profundidad), bajá, ESPACIO y subila. La pieza que agarraría se ilumina.':'';
+ document.getElementById('h4').textContent=(!firstLift&&t<40)?'Line the blue ring up with a piece (Q/E = depth), lower, press SPACE, lift. The piece that lights up is the one you grab.':'';
 }
